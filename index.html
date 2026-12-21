@@ -118,7 +118,14 @@ nav.main .pill{padding:10px 16px}
 @media (max-width:760px){
   .h-line.l2{bottom:auto;top:calc(5vh + 0.86em)}
   .sticker{top:auto;bottom:34vh;right:5vw;width:84px}
-  .hero-cta{left:20px;right:20px;bottom:3vh;max-width:none;background:var(--navy);padding:18px;border-radius:6px}
+  header.top .wrap{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+  .logo{font-size:min(23px,6.2vw);white-space:nowrap}
+  .cart-btn{padding:10px 14px}.cart-btn .lbl{display:none}
+  .hero-intro{background:transparent;padding:0 20px;max-width:none}
+  .hero-intro .eyebrow,.hero-intro p{display:none}
+  .hero-cta{left:0;right:0;max-width:none;background:transparent;padding:0;text-align:center}
+  .hero-cta p{display:none}
+  .words{justify-content:flex-start;padding-top:8vh}
   .p-chamoy{height:62vh}.p-verde{height:40vh}.p-morado{height:37vh}
   .shop{height:auto!important}.shop-pin{position:relative;height:auto;padding:80px 0}
   .shop-track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;transform:none!important;padding-bottom:10px}
@@ -211,7 +218,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
 </nav>
 <button class="pill cart-btn" data-open-cart aria-label="Abrir carrito">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-Carrito <span class="n" data-count>0</span>
+<span class="lbl">Carrito</span> <span class="n" data-count>0</span>
 </button>
 </div>
 </header>
@@ -791,9 +798,9 @@ function start3D() {
     const p = still ? 0 : (window.__hp || 0);
     const t1 = ease(seg(p, 0, .38)), t2 = still ? 1 : ease(seg(p, .28, .62));
     const bob = still ? 0 : Math.sin(time * 1.3) * visH * 0.008;
-    const sC = Math.min(visH * (mob ? 0.6 : 0.8), visW * 1.2) / C.userData.h * lerp(.92, 1.04, t1);
+    const sC = Math.min(visH * (mob ? 0.66 : 0.8), visW * 1.3) / C.userData.h * lerp(.92, 1.04, t1);
     C.scale.setScalar(sC);
-    C.position.set(0, -visH / 2 - visH * 0.04 + lerp(visH * 0.1, 0, t1) + bob, 0);
+    C.position.set(0, -visH / 2 - visH * 0.04 + lerp(visH * (mob ? 0.02 : 0.1), 0, t1) + bob, 0);
     C.rotation.set(0, -0.55 + p * Math.PI * 2.4 + (still ? 0 : Math.sin(time * .6) * .12), lerp(-0.1, 0.06, t1) - t2 * 0.05);
     const off = Math.min(visW * 0.27, visH * 0.5);
     const sJ = Math.min(visH * 0.52, visW * 0.34 / 0.68) / V.userData.h;
